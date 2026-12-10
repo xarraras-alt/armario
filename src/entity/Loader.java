@@ -7,19 +7,15 @@ import java.util.Random;
  */
 public class Loader {
 
-    // region constantes
     private static final int NUM_ARTICULOS_INI = 50;
     private static final int NUM_TIPO_ARTICULOS = 6;
     private static final int NUM_BALDAS = 4;
     private static final int NUM_CELDAS = 5;
     private static final int MIN_PRECIO = 100;
     private static final int MAX_PRECIO = 1200;
-    // endregion
 
-    // region atributos
     private static int numeroArticulo = 1;
     private static Random generadorAleatorio;
-    // endregion
 
     /**
      * Carga el armario con hasta NUM_ARTICULOS_INI artículos.
@@ -56,9 +52,6 @@ public class Loader {
         }
     }
 
-    // region métodos privados
-
-
     /**
      * Devuelve un número aleatorio entre 1 y "hasta" ambos inclusive.
      * @param hasta límite superior del número aleatorio.
@@ -88,6 +81,5 @@ public class Loader {
         // 1 -> RELOJ, 2 -> MOVIL, 3 -> TABLE, 4 -> EBOOK, 5 -> LAMPA, 6 -> CAMAR
         return "";
     }
-    // endregion
 
 }

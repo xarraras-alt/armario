@@ -10,7 +10,7 @@ import gui.Gui;
  * Clase principal de la aplicación.
  * Contiene el bucle principal de ejecución.
  * @version 1.0
- * TODO: 01 - Extrae el código de los case a métodos privados y coménta todos los métodos con javadoc.
+ * TODO: 01 (HECHO) - Extrae el código de los case a métodos privados y coménta todos los métodos con javadoc.
  */
 public class App {
 
@@ -42,72 +42,25 @@ public class App {
     }
 
     private boolean ejecutarOpcion(int numOpc) {
-        String id;
-        Posicion posicion;
-        Articulo articulo;
-
         switch (numOpc) {
-
             case OPC_EXIT:
-                // opcionExit();
+                opcionExit();
                 return true;
-
             case OPC_DISPLAY:
-                // opcionDisplay();
-                armario.pintar();
-                System.out.println("Hay " + armario.getCantidadArticulos() + " artículos.");
+                opcionDisplay();
                 return false;
-
             case OPC_QUERY:
-                // opcionQuery();
-                id = Gui.leerIdArticulo();
-                posicion = armario.estaArticulo(id);
-                if (posicion != null) {
-                    System.out.println("El artículo " + id + " está en la " + posicion);
-                }else{
-                    System.out.println("El artículo " + id + " NO está en el armario");
-                }
+                opcionQuery();
                 return false;
-
             case OPC_INSERT_FIRST:
-                // opcionInsertFirst();
-                articulo = Gui.leerArticulo();
-                posicion = armario.insertarArticulo(articulo);
-                if (posicion != null) {
-                    System.out.println("El artículo " + articulo + " se ha metido en la " + posicion);
-                }else{
-                    System.out.println("El artículo " + articulo + " NO se ha metido en el armario");
-                }
+                opcionInsertFirst();
                 return false;
-
             case OPC_INSERT_POSITION:
-                // opcionInsertPosition();
-                articulo = Gui.leerArticulo();
-                posicion = Gui.leerPosicion();
-                if (armario.insertarArticulo(articulo, posicion)) {
-                    System.out.println("El artículo " + articulo + " se ha metido en la " + posicion);
-                }else{
-                    System.out.println("El artículo " + articulo + " NO se ha metido en el armario");
-                }
+                opcionInsertPosition();
                 return false;
-
             case OPC_REMOVE:
-                // opcionRemove();
-                id = Gui.leerIdArticulo();
-                posicion = armario.estaArticulo(id);
-                if (posicion != null) {
-                    System.out.println("El artículo " + id + " está en la " + posicion);
-                    if (Gui.leerConfirmacion("Seguro que desea sacarlo [S/N]", "S")) {
-                        armario.sacarArticulo(id);
-                        System.out.println("Artículo sacado");
-                    }else{
-                        System.out.println("Artículo NO sacado");
-                    }
-                }else{
-                    System.out.println("El artículo " + id + " NO está en el armario");
-                }
+                opcionRemove();
                 return false;
-
             default:
                 return false;
         }
@@ -165,8 +118,7 @@ public class App {
         System.out.println("Hay " + armario.getCantidadArticulos() + " artículos.");
     }
 
-    private boolean opcionExit() {
-        return true;
+    private void opcionExit() {
     }
 
 }
