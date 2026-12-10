@@ -5,25 +5,19 @@ package entity;
  */
 public class Celda {
 
-    // region constantes
     private final int LIMITE_ARTICULOS = 4;
-    // endregion
 
-    // region atributos
     private int cantidadArticulos;
 
     private Articulo articulo1;
     private Articulo articulo2;
     private Articulo articulo3;
     private Articulo articulo4;
-    // endregion
-
 
     public Celda() {
         this.cantidadArticulos = 0;
     }
 
-    // region getter y setter
     public int getCapacidadArticulos() {
         return LIMITE_ARTICULOS;
     }
@@ -34,7 +28,23 @@ public class Celda {
      * @param numeroArticulo número del artículo que se quiere asignar, ej. 3 sería el atributo articulo3
      */
     public void setArticulo(Articulo articulo, int numeroArticulo) {
-        // TODO: 51 - El atributo con el número de artículo indicado en el parámetro apuntará al artículo pasado como parámetro (utiliza switch)
+        // TODO: 51 (HECHO) - El atributo con el número de artículo indicado en el parámetro apuntará al artículo pasado como
+        //  parámetro (utiliza switch)
+        switch (numeroArticulo) {
+            case 1:
+                this.articulo1 = articulo;
+                break;
+            case 2:
+                this.articulo2 = articulo;
+                break;
+            case 3:
+                this.articulo3 = articulo;
+                break;
+            case 4:
+                this.articulo4 = articulo;
+                break;
+        }
+
     }
 
     /**
@@ -43,8 +53,20 @@ public class Celda {
      * @return referencia al artículo que se quiere obtener, puede ser null
      */
     public Articulo getArticulo(int numeroArticulo) {
-        // TODO: 52 - Devuelve la referencia al atributo artículo que hace referencia el parámetro (utiliza switch)
-        return null;
+        // TODO: 52 (HECHO) - Devuelve la referencia al atributo artículo que hace referencia el parámetro
+        //  (utiliza switch)
+        switch (numeroArticulo) {
+            case 1:
+                return articulo1;
+            case 2:
+                return articulo2;
+            case 3:
+                return articulo3;
+            case 4:
+                return articulo4;
+            default:
+                return null;
+        }
     }
 
     /**
@@ -54,9 +76,6 @@ public class Celda {
     public int getCantidadArticulos() {
         return cantidadArticulos;
     }
-    // endregion
-
-    // region métodos privados
 
     /**
      * Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se indica si es que ese artículo no es null
@@ -65,8 +84,13 @@ public class Celda {
      * @return
      */
     private boolean esArticulo(String id, int numeroArticulo) {
-        // TODO: 53 - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se indica si es que ese artículo no es null
-        return false;
+        // TODO: 53 - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se
+        //  indica si es que ese artículo no es null
+        if (getArticulo(numeroArticulo) == null) {
+            return false;
+        }
+
+        return true;
     }
 
     /**
@@ -75,12 +99,9 @@ public class Celda {
      * @return
      */
     private boolean estaVacio(int numeroArticulo) {
-        // TODO: 54 - Si el atributo artículo al que hace referencia el parámetro exist (utiliza getArticulo)
-        return true;
+        // TODO: 54 - Si el atributo artículo al que hace referencia el parámetro existe (utiliza getArticulo)
+        return getArticulo(numeroArticulo) == null;
     }
-    // endregion
-
-    // region CRUD
 
     /**
      * Devuelve si hay sitio en la celda para insertar un artículo
@@ -121,11 +142,10 @@ public class Celda {
         // TODO: 58 - Saca el artículo con el id indicado poniendo la referencia del atributo articulo a null y devuelve true después de decrementar la cantidad de artículos, si no se saca devuelve false
         return false;
     }
-    // endregion
 
     /**
      * Pinta la celda con el formato que se indica en los ejemplos del enunciado.
-     * Utiliza un bucle y el método getArticulo para acceder a cada artículo.
+     * Utiliza un bucle y el metodo getArticulo para acceder a cada artículo.
      * entity.Celda vacía:
      * --------------
      * |            |
@@ -149,7 +169,8 @@ public class Celda {
      * --------------
      */
     public void pintar() {
-        // TODO: 59 - Pinta la celda con el formato que se indica en los ejemplos del enunciado. Utiliza un bucle y el método getArticulo para acceder a cada artículo.
+        // TODO: 59 - Pinta la celda con el formato que se indica en los ejemplos del enunciado. Utiliza un bucle y el
+        //  metodo getArticulo para acceder a cada artículo.
     }
 
 }
