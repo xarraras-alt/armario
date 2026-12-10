@@ -21,10 +21,10 @@
       <a href="#Especificaciones">Especificaciones</a>
     </li>
     <li>
-      <a href="#Clases-Loader-y-Gui">Clases Loader y Gui</a>
+      <a href="#Clases-Loader-y-Gui">Clases entity.Loader y gui.Gui</a>
     </li>
     <li>
-      <a href="#Clase-App">Clase App</a>
+      <a href="#Clase-App">Clase app.App</a>
     </li>
     <li>
       <a href="#Modelo-de-datos">Modelo de datos</a>
@@ -72,33 +72,33 @@ Repasar:
 
 Este trabajo se debe realizar sin utilizar arrays, listas, ni otras colecciones del API de Java. Sólo se pueden utilizar las clases que se mencionan en el propio enunciado. El trabajo versa sobre un armario con una estructura que vamos a definir mediante unas clases que vamos a crear. En este armario se podrán almacenar artículos de la forma que se explica a continuación.
 
-La aplicación tiene una referencia a una instancia de Armario como atributo que se debe instanciar en el método constructor de App. Esta clase tiene un método público run que ejecuta en bucle mostrar el menú, leer la opción que se desee realizar y ejecutarla hasta que se desee salir del programa. Para ello principalmente se utiliza los métodos estáticos de las clases Loader y Gui y los métodos públicos de la clase Armario.
+La aplicación tiene una referencia a una instancia de entity.Armario como atributo que se debe instanciar en el método constructor de app.App. Esta clase tiene un método público run que ejecuta en bucle mostrar el menú, leer la opción que se desee realizar y ejecutarla hasta que se desee salir del programa. Para ello principalmente se utiliza los métodos estáticos de las clases entity.Loader y gui.Gui y los métodos públicos de la clase entity.Armario.
 
 Un armario tendrá cuatro baldas y las baldas cinco celdas en las que se pueden guardar hasta cuatro artículos. Es decir,  se puede entender el armario como una matriz de 4 filas y 5 columnas y en cada una de estas celdas se pueden guardar hasta 4 artículos. La capacidad máxima del armario es de 4 x 5 x 4 = 80 artículos. Pero inicialmente, el armario estará vació, en las celdas no habrá ningún artículo.
 
 <p align="right">(<a href="#readme-top">volver al inicio</a>)</p>
 
-<h2 id="Clases-Loader-y-Gui">Clases Loader y Gui</h2>
+<h2 id="Clases-entity.Loader-y-gui.Gui">Clases entity.Loader y gui.Gui</h2>
 
-La clase Loader permite cargar un conjunto de valores aleatorios en el armario que se pase como parámetro. Estudia el código de esta clase. Aunque todos sus métodos son estáticos la clase tiene dos atributos. Por qué aunque el número de artículos inicial que hay que cargar en el armario es 50 resulta que al final no hay ese número de artículos al finalizar el método cargarDatos?
+La clase entity.Loader permite cargar un conjunto de valores aleatorios en el armario que se pase como parámetro. Estudia el código de esta clase. Aunque todos sus métodos son estáticos la clase tiene dos atributos. Por qué aunque el número de artículos inicial que hay que cargar en el armario es 50 resulta que al final no hay ese número de artículos al finalizar el método cargarDatos?
 
-La clase Gui, abreviatura de Graphic User Interface, permite mostrar el menú y leer distintos valores. Todos sus métodos son estáticos. En cada método para leer la entrada de los valores del usuario se debe crear una variable local de tipo Scanner con la entrada estándar como parámetro. Para obtener distintos valores utiliza printf a la hora de pedir el tipo de dato para que los valores que se escriban puedan quedar alineados.
+La clase gui.Gui, abreviatura de Graphic User Interface, permite mostrar el menú y leer distintos valores. Todos sus métodos son estáticos. En cada método para leer la entrada de los valores del usuario se debe crear una variable local de tipo Scanner con la entrada estándar como parámetro. Para obtener distintos valores utiliza printf a la hora de pedir el tipo de dato para que los valores que se escriban puedan quedar alineados.
 
 
-![Diagrama de clases parte App](doc/imagenes/diag_app.png)
+![Diagrama de clases parte app.App](doc/imagenes/diag_app.png)
 
 
 <p align="right">(<a href="#readme-top">volver al inicio</a>)</p>
 
-<h2 id="Clase-App">Clase App</h2>
+<h2 id="Clase-app.App">Clase app.App</h2>
 
-La clase Main crea una instancia de App y llama al método run de esta clase. El método run es el único método público de esta clase que funciona como se ha explicado en el apartado de especificaciones. El método ejecutarOpcion es demasiado largo para lo que debería ser. El código que se ejecuta en cada case del switch debería ser un método privado. Pero se ha dejado así para facilitar la comprensión.
+La clase app.Main crea una instancia de app.App y llama al método run de esta clase. El método run es el único método público de esta clase que funciona como se ha explicado en el apartado de especificaciones. El método ejecutarOpcion es demasiado largo para lo que debería ser. El código que se ejecuta en cada case del switch debería ser un método privado. Pero se ha dejado así para facilitar la comprensión.
 
 <p align="right">(<a href="#readme-top">volver al inicio</a>)</p>
 
 <h2 id="Modelo-de-datos">Modelo de datos</h2>
 
-Las clases que comprenden el modelo de datos son: Armario, Balda, Celda, Articulo y Posicion. Estas clases van a ser utilizadas para gestionar la información de la aplicación.
+Las clases que comprenden el modelo de datos son: entity.Armario, entity.Balda, entity.Celda, entity.Articulo y entity.Posicion. Estas clases van a ser utilizadas para gestionar la información de la aplicación.
 
 Teniendo en cuenta lo explicado hasta este momento y los diagramas de calse UML que se facilitan se debe implementar los métodos para que la aplicación funcione correctamente.
 
@@ -108,15 +108,15 @@ Cuando se cree un armario las baldas que tiene deben ser instanciadas. De forma 
 
 ![Representación del armario con artículos](doc/imagenes/armario.jpg)
 
-La clase Posicion sirve para poder hacer referencia a la coordenada de una celda en base al número de balda y número de celda.
+La clase entity.Posicion sirve para poder hacer referencia a la coordenada de una celda en base al número de balda y número de celda.
 
-Se facilitan distintas pruebas de las clases Celda, Balda y Armario. La ejecución de estas pruebas da el siguiente resultado:
+Se facilitan distintas pruebas de las clases entity.Celda, entity.Balda y entity.Armario. La ejecución de estas pruebas da el siguiente resultado:
 
-[Test Celda](doc/tests/test_celda.txt)
+[Test entity.Celda](doc/tests/test_celda.txt)
 
-[Test Balda](doc/tests/test_balda.txt)
+[Test entity.Balda](doc/tests/test_balda.txt)
 
-[Test Armario](doc/tests/test_armario.txt)
+[Test entity.Armario](doc/tests/test_armario.txt)
 
 <p align="right">(<a href="#readme-top">volver al inicio</a>)</p>
 

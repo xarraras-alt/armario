@@ -1,3 +1,8 @@
+package test;
+
+import entity.Articulo;
+import entity.Balda;
+
 public class TestBalda {
 
     public static void main(String[] args) {
@@ -5,7 +10,7 @@ public class TestBalda {
         String id;
 
         Balda balda = new Balda();
-        System.out.println("Balda vacía:");
+        System.out.println("entity.Balda vacía:");
         balda.pintar();
 
         for (int i = 1; i <= 5; i++) {
@@ -14,7 +19,7 @@ public class TestBalda {
                 balda.insertarArticulo(new Articulo(id, "Producto " + id, 100*j ));
             }
         }
-        System.out.println("Balda llena:");
+        System.out.println("entity.Balda llena:");
         balda.pintar();
 
         for (int i = 1; i <= 4; i++) {
@@ -25,7 +30,7 @@ public class TestBalda {
             id = "PROD00"+i+"3";
             balda.sacarArticulo(id);
         }
-        System.out.println("Balda con la celda 2 y todos los artículos 3 quitados:");
+        System.out.println("entity.Balda con la celda 2 y todos los artículos 3 quitados:");
         balda.pintar();
 
         System.out.println("Hay " + balda.getCantidadArticulos() + " artículos de una capacidad de " + balda.getCapacidadArticulos());

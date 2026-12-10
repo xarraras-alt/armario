@@ -1,18 +1,18 @@
-Celda vacía:
+entity.Celda vacía:
 --------------
 |            |
 |            |
 |            |
 |            |
 --------------
-Celda con 4 artículos:
+entity.Celda con 4 artículos:
 --------------
 |   PROD0001 |
 |   PROD0002 |
 |   PROD0003 |
 |   PROD0004 |
 --------------
-Celda tras sacar 2 artículos:
+entity.Celda tras sacar 2 artículos:
 --------------
 |   PROD0001 |
 |            |

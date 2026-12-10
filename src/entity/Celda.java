@@ -1,5 +1,7 @@
+package entity;
+
 /**
- * Clase Celda
+ * Clase entity.Celda
  */
 public class Celda {
 
@@ -124,21 +126,21 @@ public class Celda {
     /**
      * Pinta la celda con el formato que se indica en los ejemplos del enunciado.
      * Utiliza un bucle y el método getArticulo para acceder a cada artículo.
-     * Celda vacía:
+     * entity.Celda vacía:
      * --------------
      * |            |
      * |            |
      * |            |
      * |            |
      * --------------
-     * Celda con 4 artículos:
+     * entity.Celda con 4 artículos:
      * --------------
      * |   PROD0001 |
      * |   PROD0002 |
      * |   PROD0003 |
      * |   PROD0004 |
      * --------------
-     * Celda tras sacar 2 artículos:
+     * entity.Celda tras sacar 2 artículos:
      * --------------
      * |   PROD0001 |
      * |            |

@@ -1,3 +1,5 @@
+package app;
+
 /**
  * Clase principal para ejecutar la aplicación.
  * Crea una instancia

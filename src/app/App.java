@@ -1,3 +1,11 @@
+package app;
+
+import entity.Armario;
+import entity.Articulo;
+import entity.Loader;
+import entity.Posicion;
+import gui.Gui;
+
 /**
  * Clase principal de la aplicación.
  * Contiene el bucle principal de ejecución.

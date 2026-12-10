@@ -1,4 +1,7 @@
-import java.util.Scanner;
+package gui;
+
+import entity.Articulo;
+import entity.Posicion;
 
 /**
  * Clase que contiene los métodos para mostrar el menú y leer datos por teclado.

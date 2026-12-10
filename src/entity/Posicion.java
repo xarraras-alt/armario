@@ -1,5 +1,7 @@
+package entity;
+
 /**
- * Clase Posicion
+ * Clase entity.Posicion
  */
 public class Posicion {
 

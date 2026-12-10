@@ -1,5 +1,7 @@
+package entity;
+
 /**
- * Clase Armario
+ * Clase entity.Armario
  */
 public class Armario {
 

@@ -1,36 +1,36 @@
 @startuml
-class Loader {
+class entity.Loader {
 }
-class Armario {
+class entity.Armario {
 }
-class App {
+class app.App {
 }
-class Articulo {
+class entity.Articulo {
 }
-class Gui {
+class gui.Gui {
 }
-class Balda {
+class entity.Balda {
 }
-class Celda {
+class entity.Celda {
 }
-class Main {
+class app.Main {
 }
-class Posicion {
+class entity.Posicion {
 }
 
-Main .down.> App
-App -down-> Armario
-App .left.> Loader
-App .right.> Gui
-Armario *-> Balda
-Balda *-> Celda
-Celda *-down-> Articulo
-Armario .up.> Posicion
-Armario .down.> Articulo
-Gui .down.> Posicion
-Gui .down.> Articulo
-Balda ..> Articulo
-App ..> Posicion
-App ..> Articulo
+app.Main .down.> app.App
+app.App -down-> entity.Armario
+app.App .left.> entity.Loader
+app.App .right.> gui.Gui
+entity.Armario *-> entity.Balda
+entity.Balda *-> entity.Celda
+entity.Celda *-down-> entity.Articulo
+entity.Armario .up.> entity.Posicion
+entity.Armario .down.> entity.Articulo
+gui.Gui .down.> entity.Posicion
+gui.Gui .down.> entity.Articulo
+entity.Balda ..> entity.Articulo
+app.App ..> entity.Posicion
+app.App ..> entity.Articulo
 
 @enduml

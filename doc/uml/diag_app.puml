@@ -1,5 +1,5 @@
 @startuml
-class Loader {
+class entity.Loader {
 - {static} int NUM_ARTICULOS_INI
 - {static} int NUM_TIPO_ARTICULOS
 - {static} int NUM_BALDAS
@@ -8,37 +8,37 @@ class Loader {
 - {static} int MAX_PRECIO
 - {static} int numeroArticulo
 - {static} Random generadorAleatorio
-+ {static} void cargarDatos(Armario)
++ {static} void cargarDatos(entity.Armario)
 - {static} int getAleatorio(int)
 - {static} int getAleatorio()
 - {static} String getTipoArticulo(int)
 }
-class App {
+class app.App {
 - {static} int OPC_EXIT
 - {static} int OPC_DISPLAY
 - {static} int OPC_QUERY
 - {static} int OPC_INSERT_FIRST
 - {static} int OPC_INSERT_POSITION
 - {static} int OPC_REMOVE
-- Armario armario
-+ <<Create>> App()
+- entity.Armario armario
++ <<Create>> app.App()
 + void run()
 - boolean ejecutarOpcion(int)
 }
-class Gui {
+class gui.Gui {
 + {static} void mostrarMenu()
 + {static} int leerOpcion()
 + {static} String leerIdArticulo()
-+ {static} Articulo leerArticulo()
-+ {static} Posicion leerPosicion()
++ {static} entity.Articulo leerArticulo()
++ {static} entity.Posicion leerPosicion()
 + {static} boolean leerConfirmacion(String,String)
 }
-class Main {
+class app.Main {
 + {static} void main(String[])
 }
 
-Main .down.> App
-App .left.> Loader
-App .right.> Gui
+app.Main .down.> app.App
+app.App .left.> entity.Loader
+app.App .right.> gui.Gui
 
 @enduml

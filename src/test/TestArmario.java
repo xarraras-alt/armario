@@ -1,3 +1,9 @@
+package test;
+
+import entity.Armario;
+import entity.Articulo;
+import entity.Posicion;
+
 public class TestArmario {
 
     public static void main(String[] args) {
@@ -6,7 +12,7 @@ public class TestArmario {
         String id;
 
         Armario armario = new Armario();
-        System.out.println("Armario vacío:");
+        System.out.println("entity.Armario vacío:");
         armario.pintar();
 
         for (int i = 1; i <= 4; i++) {          //baldas
@@ -17,7 +23,7 @@ public class TestArmario {
                 }
             }
         }
-        System.out.println("Armario lleno:");
+        System.out.println("entity.Armario lleno:");
         armario.pintar();
 
         num = 3; //balda
@@ -41,7 +47,7 @@ public class TestArmario {
                 armario.sacarArticulo(id);
             }
         }
-        System.out.println("Armario con la balda 3, las celdas 2 y todos los artículos 4 quitados:");
+        System.out.println("entity.Armario con la balda 3, las celdas 2 y todos los artículos 4 quitados:");
         armario.pintar();
 
         System.out.println("Hay " + armario.getCantidadArticulos() + " artículos de una capacidad de " + armario.getCapacidadArticulos());
