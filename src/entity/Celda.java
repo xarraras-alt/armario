@@ -107,8 +107,8 @@ public class Celda {
      * @return true si hay sitio, false si no hay sitio
      */
     public boolean haySitio() {
-        // TODO: 55 - Si hay sitio en la celda
-        return true;
+        // TODO: 55 (HECHO) - Si hay sitio en la celda
+        return getCantidadArticulos() < getCapacidadArticulos();
     }
 
     /**
