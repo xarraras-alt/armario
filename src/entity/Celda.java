@@ -84,13 +84,12 @@ public class Celda {
      * @return
      */
     private boolean esArticulo(String id, int numeroArticulo) {
-        // TODO: 53 - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se
+        // TODO: 53 (HECHO) - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se
         //  indica si es que ese artículo no es null
         if (getArticulo(numeroArticulo) == null) {
             return false;
         }
-
-        return true;
+        return id.equals(getArticulo(numeroArticulo).getId());
     }
 
     /**
@@ -99,7 +98,7 @@ public class Celda {
      * @return
      */
     private boolean estaVacio(int numeroArticulo) {
-        // TODO: 54 - Si el atributo artículo al que hace referencia el parámetro existe (utiliza getArticulo)
+        // TODO: 54 (HECHO) - Si el atributo artículo al que hace referencia el parámetro existe (utiliza getArticulo)
         return getArticulo(numeroArticulo) == null;
     }
 
@@ -118,7 +117,8 @@ public class Celda {
      * @return true si hay un artículo con el id indicado, false si no hay un artículo con el id indicado
      */
     public boolean estaArticulo(String id) {
-        // TODO: 56 - Recorre con un bucle el número de artículos y utilizando el método esArticulo comprueba si el artículo con el id indicado existe
+        // TODO: 56 - Recorre con un bucle el número de artículos y utilizando el método esArticulo comprueba si el
+        //  artículo con el id indicado existe
         return false;
     }
 
@@ -128,7 +128,8 @@ public class Celda {
      * @return true si se inserta, false si no se inserta
      */
     public boolean insertarArticulo(Articulo articulo) {
-        // TODO: 57 - Recorre con un bucle el número de artículos y si uno esta vacío asigna el artículo pasado como parámetro y devuelve true después de incrementar la cantidad de artículos, sino se inserta devuelve false
+        // TODO: 57 - Recorre con un bucle el número de artículos y si uno esta vacío asigna el artículo pasado
+        //  como parámetro y devuelve true después de incrementar la cantidad de artículos, sino se inserta devuelve false
         return false;
     }
 
@@ -139,7 +140,8 @@ public class Celda {
      * @return
      */
     public boolean sacarArticulo(String id) {
-        // TODO: 58 - Saca el artículo con el id indicado poniendo la referencia del atributo articulo a null y devuelve true después de decrementar la cantidad de artículos, si no se saca devuelve false
+        // TODO: 58 - Saca el artículo con el id indicado poniendo la referencia del atributo articulo a null y
+        //  devuelve true después de decrementar la cantidad de artículos, si no se saca devuelve false
         return false;
     }
 
