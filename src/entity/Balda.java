@@ -14,7 +14,12 @@ public class Balda {
      *  Constructor
      */
     public Balda() {
-        // TODO: 61 - Inicializa los atributos
+        // TODO: 61 (HECHO) - Inicializa los atributos
+        celda1 = new Celda();
+        celda2 = new Celda();
+        celda3 = new Celda();
+        celda4 = new Celda();
+        celda5 = new Celda();
     }
 
     public int getCantidadCeldas() {
@@ -27,8 +32,15 @@ public class Balda {
      * @return
      */
     public Celda getCelda(int numeroCelda) {
-        // TODO: 62 - Devuelve la referencia al atributo que se corresponde con el parámetro (utiliza switch)
-        return null;
+        // TODO: 62 (HECHO) - Devuelve la referencia al atributo que se corresponde con el parámetro (utiliza switch)
+        return switch (numeroCelda) {
+            case 1 -> celda1;
+            case 2 -> celda2;
+            case 3 -> celda3;
+            case 4 -> celda4;
+            case 5 -> celda5;
+            default -> null;
+        };
     }
 
     /**
@@ -36,10 +48,14 @@ public class Balda {
      * @return
      */
     public int getCantidadArticulos() {
-        int n = 0;
-        // TODO: 63 - Contabiliza la cantidad de artículos que hay en una balda. Utiliza un bucle para acceder a
+        // TODO: 63 (HECHO) - Contabiliza la cantidad de artículos que hay en una balda. Utiliza un bucle para acceder a
         //  cada celda con getCelda y el metodo getCantidadArticulos de celda.
-        return n;
+        int cantidadArticulos = 0;
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            cantidadArticulos += celda.getCantidadArticulos();
+        }
+        return cantidadArticulos;
     }
 
     /**
