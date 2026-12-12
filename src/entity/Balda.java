@@ -63,9 +63,13 @@ public class Balda {
      * @return capacidad de artículos que hay en la balda
      */
     public int getCapacidadArticulos() {
-        int n = 0;
-        // TODO: 64 - Contabiliza la capacidad de artículos que hay en una balda.
-        return n;
+        // TODO: 64 (HECHO) - Contabiliza la capacidad de artículos que hay en una balda.
+        int capacidadArticulos = 0;
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            capacidadArticulos += celda.getCapacidadArticulos();
+        }
+        return capacidadArticulos;
     }
 
     /**
@@ -73,7 +77,13 @@ public class Balda {
      * @return
      */
     public boolean haySitio() {
-        // TODO: 65 - Devuelve si hay sitio en alguna celda de la balda.
+        // TODO: 65 (HECHO) - Devuelve si hay sitio en alguna celda de la balda.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.haySitio()) {
+                return true;
+            }
+        }
         return false;
     }
 
@@ -83,7 +93,13 @@ public class Balda {
      * @return número de celda en la que se encuentra el artículo o 0 si no se encuentra, ej. 1
      */
     public int estaArticulo(String id) {
-        // TODO: 66 - Devuelve si hay un artículo con el id indicado en alguna celda de la balda.
+        // TODO: 66 (HECHO) - Devuelve si hay un artículo con el id indicado en alguna celda de la balda.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.estaArticulo(id)) {
+                return i;
+            }
+        }
         return 0;
     }
 
