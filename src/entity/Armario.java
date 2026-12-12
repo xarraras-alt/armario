@@ -57,7 +57,7 @@ public class Armario {
      * Devuelve la capacidad de artículos que hay en el armario
      * @return capacidad de artículos que hay en el armario
      */
-    public int getCapacidadArticulos() {-
+    public int getCapacidadArticulos() {
         // TODO: 74 (HECHO) - Contabiliza la capacidad de artículos que hay en el armario.
         int capacidadArticulos = 0;
         for (int i = 1; i <= LIMITE_BALDAS; i++) {
@@ -119,8 +119,15 @@ public class Armario {
      * @return la posición de la que se saca o null si no se saca.
      */
     public Posicion sacarArticulo(String id) {
-        // TODO: 77 - Saca el artículo con el id indicado de la celda en la que se encuentre.
+        // TODO: 77 (HECHO) - Saca el artículo con el id indicado de la celda en la que se encuentre.
         //  Devuelve la posición de la que se saca o null si no se saca.
+        for (int i = 1; i <= LIMITE_BALDAS; i++) {
+            Balda balda = getBalda(i);
+            int j = balda.sacarArticulo(id);
+            if (j != 0) {
+                return new Posicion(i, j);
+            }
+        }
         return null;
     }
 
@@ -128,9 +135,12 @@ public class Armario {
      * Pinta el armario con el formato que se indica en los ejemplos del enunciado.
      */
     public void pintar() {
+        // TODO: 78 (HECHO) - Pinta el armario con el formato que se indica en los ejemplos del enunciado.
         int n = getBalda(1).getCantidadCeldas();
         System.out.println("#".repeat(1 + 13 * n));
-        // TODO: 78 - Pinta el armario con el formato que se indica en los ejemplos del enunciado.
+        for (int i = 1; i <= LIMITE_BALDAS; i++) {
+            getBalda(i).pintar();
+        }
         System.out.println("#".repeat(1 + 13 * n));
     }
 
