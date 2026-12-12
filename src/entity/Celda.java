@@ -55,18 +55,13 @@ public class Celda {
     public Articulo getArticulo(int numeroArticulo) {
         // TODO: 52 (HECHO) - Devuelve la referencia al atributo artículo que hace referencia el parámetro
         //  (utiliza switch)
-        switch (numeroArticulo) {
-            case 1:
-                return articulo1;
-            case 2:
-                return articulo2;
-            case 3:
-                return articulo3;
-            case 4:
-                return articulo4;
-            default:
-                return null;
-        }
+        return switch (numeroArticulo) {
+            case 1 -> articulo1;
+            case 2 -> articulo2;
+            case 3 -> articulo3;
+            case 4 -> articulo4;
+            default -> null;
+        };
     }
 
     /**
@@ -86,10 +81,11 @@ public class Celda {
     private boolean esArticulo(String id, int numeroArticulo) {
         // TODO: 53 (HECHO) - Devuelve si el atributo artículo al que hace referencia el parámetro tiene el id que se
         //  indica si es que ese artículo no es null
-        if (getArticulo(numeroArticulo) == null) {
+        Articulo articulo = getArticulo(numeroArticulo);
+        if (articulo == null) {
             return false;
         }
-        return id.equals(getArticulo(numeroArticulo).getId());
+        return articulo.getId().equals(id.toUpperCase());
     }
 
     /**
@@ -117,8 +113,13 @@ public class Celda {
      * @return true si hay un artículo con el id indicado, false si no hay un artículo con el id indicado
      */
     public boolean estaArticulo(String id) {
-        // TODO: 56 - Recorre con un bucle el número de artículos y utilizando el método esArticulo comprueba si el
-        //  artículo con el id indicado existe
+        // TODO: 56 (HECHO) - Recorre con un bucle el número de artículos y utilizando el método esArticulo comprueba
+        //  si el artículo con el id indicado existe
+        for (int i = 1; i <= LIMITE_ARTICULOS; i++) {
+            if (esArticulo(id, i)) {
+                return true;
+            }
+        }
         return false;
     }
 
@@ -128,8 +129,17 @@ public class Celda {
      * @return true si se inserta, false si no se inserta
      */
     public boolean insertarArticulo(Articulo articulo) {
-        // TODO: 57 - Recorre con un bucle el número de artículos y si uno esta vacío asigna el artículo pasado
+        // TODO: 57 (HECHO) - Recorre con un bucle el número de artículos y si uno esta vacío asigna el artículo pasado
         //  como parámetro y devuelve true después de incrementar la cantidad de artículos, sino se inserta devuelve false
+        if (haySitio()) {
+            for (int i = 1; i <= LIMITE_ARTICULOS; i++) {
+                if (estaVacio(i)) {
+                    setArticulo(articulo, i);
+                    cantidadArticulos++;
+                    return true;
+                }
+            }
+        }
         return false;
     }
 
