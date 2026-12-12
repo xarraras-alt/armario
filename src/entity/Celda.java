@@ -150,8 +150,15 @@ public class Celda {
      * @return
      */
     public boolean sacarArticulo(String id) {
-        // TODO: 58 - Saca el artículo con el id indicado poniendo la referencia del atributo articulo a null y
+        // TODO: 58 (HECHO) - Saca el artículo con el id indicado poniendo la referencia del atributo articulo a null y
         //  devuelve true después de decrementar la cantidad de artículos, si no se saca devuelve false
+        for (int i = 1; i <= LIMITE_ARTICULOS; i++) {
+            if (esArticulo(id, i)) {
+                setArticulo(null, i);
+                cantidadArticulos--;
+                return true;
+            }
+        }
         return false;
     }
 
@@ -181,8 +188,15 @@ public class Celda {
      * --------------
      */
     public void pintar() {
-        // TODO: 59 - Pinta la celda con el formato que se indica en los ejemplos del enunciado. Utiliza un bucle y el
-        //  metodo getArticulo para acceder a cada artículo.
+        // TODO: 59 (HECHO) - Pinta la celda con el formato que se indica en los ejemplos del enunciado. Utiliza un
+        //  bucle y el metodo getArticulo para acceder a cada artículo.
+        System.out.println("--------------");
+        for (int i = 1; i <= LIMITE_ARTICULOS; i++) {
+            Articulo articulo = getArticulo(i);
+            String s = articulo != null ? articulo.getId() : " ".repeat(10);
+            System.out.printf("| %10s |\n", s);
+        }
+        System.out.println("--------------");
     }
 
 }
