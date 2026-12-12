@@ -79,22 +79,15 @@ public class Loader {
     private static String getTipoArticulo(int tipo) {
         // TODO: 23 (HECHO) - Devuelve el nombre del tipo de artículo en función del número recibido.
         // 1 -> RELOJ, 2 -> MOVIL, 3 -> TABLE, 4 -> EBOOK, 5 -> LAMPA, 6 -> CAMAR
-        switch (tipo) {
-            case 1:
-                return "RELOJ";
-            case 2:
-                return "MOVIL";
-            case 3:
-                return "TABLE";
-            case 4:
-                return "EBOOK";
-            case 5:
-                return "LAMPA";
-            case 6:
-                return "CAMAR";
-            default:
-                return "";
-        }
+        return switch (tipo) {
+            case 1 -> "RELOJ";
+            case 2 -> "MOVIL";
+            case 3 -> "TABLE";
+            case 4 -> "EBOOK";
+            case 5 -> "LAMPA";
+            case 6 -> "CAMAR";
+            default -> "";
+        };
     }
 
 }

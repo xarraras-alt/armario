@@ -5,18 +5,12 @@ package entity;
  */
 public class Armario {
 
-    // region constantes
     private final int LIMITE_BALDAS = 4;
-    // endregion
 
-    // region atributos
     private Balda balda1;
     private Balda balda2;
     private Balda balda3;
     private Balda balda4;
-    // endregion
-
-    // region constructores
 
     /**
      * Constructor
@@ -24,9 +18,6 @@ public class Armario {
     public Armario() {
         // TODO: 71 - Inicializa los atributos
     }
-    // endregion
-
-    // region getter y setter
 
     /**
      * Devuelve la referencia al atributo que se corresponde con el parámetro
@@ -57,9 +48,6 @@ public class Armario {
         // TODO: 74 - Contabiliza la capacidad de artículos que hay en el armario.
         return n;
     }
-    // endregion
-
-    // region CRUD
 
     /**
      * Devuelve la posición de la celda en la que está el artículo con el id indicado o null si no está.
@@ -78,7 +66,7 @@ public class Armario {
      */
     public Posicion insertarArticulo(Articulo articulo) {
         // TODO: 76 - Inserta el artículo pasado como parámetro en la primera balda que tenga sitio.
-        // Devuelve el número de celda en la que se inserta o 0 si no se inserta.
+        //  Devuelve el número de celda en la que se inserta o 0 si no se inserta.
         return null;
     }
 
@@ -89,8 +77,8 @@ public class Armario {
      * @return true si se inserta o false si no se inserta.
      */
     public boolean insertarArticulo(Articulo articulo, Posicion posicion) {
-            Balda balda = getBalda(posicion.getNumeroBalda());
-            return balda.insertarArticulo(articulo, posicion.getNumeroCelda());
+        Balda balda = getBalda(posicion.getNumeroBalda());
+        return balda.insertarArticulo(articulo, posicion.getNumeroCelda());
     }
 
     /**
@@ -100,11 +88,9 @@ public class Armario {
      */
     public Posicion sacarArticulo(String id) {
         // TODO: 77 - Saca el artículo con el id indicado de la celda en la que se encuentre.
-        // Devuelve la posición de la que se saca o null si no se saca.
+        //  Devuelve la posición de la que se saca o null si no se saca.
         return null;
     }
-
-    // endregion
 
     /**
      * Pinta el armario con el formato que se indica en los ejemplos del enunciado.

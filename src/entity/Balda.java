@@ -2,19 +2,13 @@ package entity;
 
 public class Balda {
 
-    // region constantes
     private final int LIMITE_CELDAS = 5;
-    // endregion
 
-    // region atributos
     private Celda celda1;
     private Celda celda2;
     private Celda celda3;
     private Celda celda4;
     private Celda celda5;
-    // endregion
-
-    // region constructores
 
     /**
      *  Constructor
@@ -22,9 +16,7 @@ public class Balda {
     public Balda() {
         // TODO: 61 - Inicializa los atributos
     }
-    // endregion
 
-    // region getter y setter
     public int getCantidadCeldas() {
         return LIMITE_CELDAS;
     }
@@ -45,7 +37,8 @@ public class Balda {
      */
     public int getCantidadArticulos() {
         int n = 0;
-        // TODO: 63 - Contabiliza la cantidad de artículos que hay en una balda. Utiliza un bucle para acceder a cada celda con getCelda y el método getCantidadArticulos de celda.
+        // TODO: 63 - Contabiliza la cantidad de artículos que hay en una balda. Utiliza un bucle para acceder a
+        //  cada celda con getCelda y el metodo getCantidadArticulos de celda.
         return n;
     }
 
@@ -58,9 +51,7 @@ public class Balda {
         // TODO: 64 - Contabiliza la capacidad de artículos que hay en una balda.
         return n;
     }
-    // endregion
 
-    // region CRUD
     /**
      * Devuelve si hay sitio en alguna celda de la balda.
      * @return
@@ -86,7 +77,8 @@ public class Balda {
      * @return número de celda en la que se inserta o 0 si no se inserta, ej. 3
      */
     public int insertarArticulo(Articulo articulo) {
-        // TODO: 67 - Inserta el artículo pasado como parámetro en la primera celda que tenga sitio. Devuelve el número de celda en la que se inserta o 0 si no se inserta.
+        // TODO: 67 - Inserta el artículo pasado como parámetro en la primera celda que tenga sitio. Devuelve
+        //  el número de celda en la que se inserta o 0 si no se inserta.
         return 0;
     }
 
@@ -107,10 +99,10 @@ public class Balda {
      * @return número de celda en la que se saca o 0 si no se saca, ej. 3
      */
     public int sacarArticulo(String id) {
-        // TODO: 68 - Saca el artículo con el id indicado de la celda en la que se encuentre. Devuelve el número de celda en la que se saca o 0 si no se saca.
+        // TODO: 68 - Saca el artículo con el id indicado de la celda en la que se encuentre. Devuelve el número
+        //  de celda en la que se saca o 0 si no se saca.
         return 0;
     }
-    // endregion
 
     /**
      * Pinta la balda con el formato que se indica en los ejemplos del enunciado.

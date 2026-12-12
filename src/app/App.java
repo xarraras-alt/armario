@@ -113,7 +113,6 @@ public class App {
     }
 
     private void opcionDisplay() {
-        opcionDisplay();
         armario.pintar();
         System.out.println("Hay " + armario.getCantidadArticulos() + " artículos.");
     }

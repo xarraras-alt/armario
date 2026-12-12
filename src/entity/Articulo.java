@@ -24,7 +24,7 @@ public class Articulo {
      */
     public Articulo() {
         // TODO: 32 (HECHO) - Inicializa los atributos utilizando this() con cadenas vacías y valores a cero.
-        this("", "", 0);
+        this("", "", 0.0);
     }
 
     public String getId() {
@@ -58,7 +58,7 @@ public class Articulo {
     @Override
     public String toString() {
         // TODO: 33 (HECHO) - Devuelve una cadena sólo con el id. ej. EBOOK16
-        return nombre.toUpperCase() + id.toUpperCase();
+        return id.toUpperCase();
     }
 
 }

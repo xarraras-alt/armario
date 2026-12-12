@@ -59,11 +59,11 @@ public class Gui {
         //  y devuelve una instancia del artículo con esos valores.
         Scanner scanner = new Scanner(System.in);
         System.out.print("Identificador del articulo: ");
-        String id = scanner.nextLine();
+        String id = scanner.nextLine().trim();
         System.out.print("\tNombre del articulo: ");
-        String nombre = scanner.nextLine();
+        String nombre = scanner.nextLine().trim();
         System.out.print("\tPrecio del articulo: ");
-        double precio = Double.parseDouble(scanner.nextLine());
+        double precio = Double.parseDouble(scanner.nextLine().trim());
         return new Articulo(id, nombre, precio);
     }
 
@@ -95,8 +95,8 @@ public class Gui {
         //  iniConfirmacion en mayúsculas o minúsculas devuelve true.
         Scanner scanner = new Scanner(System.in);
         System.out.print(txt);
-        String resp = scanner.nextLine().trim();
-        return resp.startsWith(iniConfirmacion);
+        String respuesta = scanner.nextLine().trim();
+        return respuesta.toUpperCase().startsWith(iniConfirmacion.toUpperCase());
     }
 
 }

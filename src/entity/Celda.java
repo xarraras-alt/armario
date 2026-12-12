@@ -28,8 +28,8 @@ public class Celda {
      * @param numeroArticulo número del artículo que se quiere asignar, ej. 3 sería el atributo articulo3
      */
     public void setArticulo(Articulo articulo, int numeroArticulo) {
-        // TODO: 51 (HECHO) - El atributo con el número de artículo indicado en el parámetro apuntará al artículo pasado como
-        //  parámetro (utiliza switch)
+        // TODO: 51 (HECHO) - El atributo con el número de artículo indicado en el parámetro apuntará al artículo pasado
+        //  como parámetro (utiliza switch)
         switch (numeroArticulo) {
             case 1:
                 this.articulo1 = articulo;
