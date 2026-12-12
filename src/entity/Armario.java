@@ -73,7 +73,14 @@ public class Armario {
      * @return posición de la celda en la que está el artículo con el id indicado o null si no está.
      */
     public Posicion estaArticulo(String id) {
-        // TODO: 75 - Devuelve la posición de la celda en la que está el artículo con el id indicado o null si no está.
+        // TODO: 75 (HECHO) - Devuelve la posición de la celda en la que está el artículo con el id indicado o null si no está.
+        for (int i = 1; i <= LIMITE_BALDAS; i++) {
+            Balda balda = getBalda(i);
+            int j = balda.estaArticulo(id);
+            if (j != 0) {
+                return new Posicion(i, j);
+            }
+        }
         return null;
     }
 
@@ -83,8 +90,15 @@ public class Armario {
      * @return posición de la celda en la que se inserta o null si no se inserta.
      */
     public Posicion insertarArticulo(Articulo articulo) {
-        // TODO: 76 - Inserta el artículo pasado como parámetro en la primera balda que tenga sitio.
+        // TODO: 76 (HECHO) - Inserta el artículo pasado como parámetro en la primera balda que tenga sitio.
         //  Devuelve el número de celda en la que se inserta o 0 si no se inserta.
+        for (int i = 1; i <= LIMITE_BALDAS; i++) {
+            Balda balda = getBalda(i);
+            if (balda.haySitio()) {
+                int j =balda.insertarArticulo(articulo);
+                return new Posicion(i, j);
+            }
+        }
         return null;
     }
 
