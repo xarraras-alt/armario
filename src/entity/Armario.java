@@ -16,7 +16,11 @@ public class Armario {
      * Constructor
      */
     public Armario() {
-        // TODO: 71 - Inicializa los atributos
+        // TODO: 71 (HECHO) - Inicializa los atributos
+        balda1 = new Balda();
+        balda2 = new Balda();
+        balda3 = new Balda();
+        balda4 = new Balda();
     }
 
     /**
@@ -25,8 +29,14 @@ public class Armario {
      * @return referencia al atributo que se corresponde con el parámetro, puede ser null
      */
     public Balda getBalda(int numeroBalda) {
-        // TODO: 72 - Devuelve la referencia al atributo que se corresponde con el parámetro (utiliza switch)
-        return null;
+        // TODO: 72 (HECHO) - Devuelve la referencia al atributo que se corresponde con el parámetro (utiliza switch)
+        return switch (numeroBalda) {
+            case 1 -> balda1;
+            case 2 -> balda2;
+            case 3 -> balda3;
+            case 4 -> balda4;
+            default -> null;
+        };
     }
 
     /**
