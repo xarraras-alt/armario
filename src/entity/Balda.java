@@ -109,8 +109,15 @@ public class Balda {
      * @return número de celda en la que se inserta o 0 si no se inserta, ej. 3
      */
     public int insertarArticulo(Articulo articulo) {
-        // TODO: 67 - Inserta el artículo pasado como parámetro en la primera celda que tenga sitio. Devuelve
-        //  el número de celda en la que se inserta o 0 si no se inserta.
+        // TODO: 67 (HECHO) - Inserta el artículo pasado como parámetro en la primera celda que tenga sitio.
+        //  Devuelve el número de celda en la que se inserta o 0 si no se inserta.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.haySitio()) {
+                celda.insertarArticulo(articulo);
+                return i;
+            }
+        }
         return 0;
     }
 
@@ -131,8 +138,15 @@ public class Balda {
      * @return número de celda en la que se saca o 0 si no se saca, ej. 3
      */
     public int sacarArticulo(String id) {
-        // TODO: 68 - Saca el artículo con el id indicado de la celda en la que se encuentre. Devuelve el número
-        //  de celda en la que se saca o 0 si no se saca.
+        // TODO: 68 (HECHO) - Saca el artículo con el id indicado de la celda en la que se encuentre.
+        //  Devuelve el número de celda en la que se saca o 0 si no se saca.
+        for (int i = 1; i <= LIMITE_CELDAS; i++) {
+            Celda celda = getCelda(i);
+            if (celda.estaArticulo(id)) {
+                celda.sacarArticulo(id);
+                return i;
+            }
+        }
         return 0;
     }
 
@@ -161,9 +175,19 @@ public class Balda {
      * ------------------------------------------------------------------
      */
     public void pintar() {
+        // TODO: 69 (HECHO) - Pinta la balda con el formato que se indica en los ejemplos del enunciado.
         System.out.println("-".repeat(1 + 13 * LIMITE_CELDAS));
         int n = getCelda(1).getCapacidadArticulos();
-        // TODO: 69 - Pinta la balda con el formato que se indica en los ejemplos del enunciado.
+        for (int i = 1; i <= n; i++) {
+            System.out.println("|");
+            for (int j = 1; j <= LIMITE_CELDAS; j++) {
+                Celda celda = getCelda(i);
+                Articulo articulo = celda.getArticulo(i);
+                String s = articulo != null ? articulo.getId() : " ".repeat(10);
+                System.out.printf(" %10s |", s);
+            }
+            System.out.println();
+        }
         System.out.println("-".repeat(1 + 13 * LIMITE_CELDAS));
     }
 
