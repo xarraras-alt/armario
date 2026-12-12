@@ -44,19 +44,27 @@ public class Armario {
      * @return cantidad de artículos que hay en el armario, ej. 48
      */
     public int getCantidadArticulos() {
-        int n = 0;
-        // TODO: 73 - Contabiliza la cantidad de artículos que hay en el armario.
-        return n;
+        // TODO: 73 (HECHO) - Contabiliza la cantidad de artículos que hay en el armario.
+        int cantidadArticulos = 0;
+        for (int i = 1; i <= LIMITE_BALDAS; i++) {
+            Balda balda = getBalda(i);
+            cantidadArticulos += balda.getCantidadArticulos();
+        }
+        return cantidadArticulos;
     }
 
     /**
      * Devuelve la capacidad de artículos que hay en el armario
      * @return capacidad de artículos que hay en el armario
      */
-    public int getCapacidadArticulos() {
-        int n = 0;
-        // TODO: 74 - Contabiliza la capacidad de artículos que hay en el armario.
-        return n;
+    public int getCapacidadArticulos() {-
+        // TODO: 74 (HECHO) - Contabiliza la capacidad de artículos que hay en el armario.
+        int capacidadArticulos = 0;
+        for (int i = 1; i <= LIMITE_BALDAS; i++) {
+            Balda balda = getBalda(i);
+            capacidadArticulos += balda.getCapacidadArticulos();
+        }
+        return capacidadArticulos;
     }
 
     /**
